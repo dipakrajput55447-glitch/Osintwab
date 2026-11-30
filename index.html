@@ -32,7 +32,6 @@ header p{font-size:10px;color:var(--muted);letter-spacing:4px;margin-top:5px;}
 .btn small{font-size:7px;color:var(--muted);}
 .premium-btn{grid-column:span 3;border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px #ffcc0044;flex-direction:row;padding:15px;font-family:'Orbitron';letter-spacing:1px;}
 .premium-btn i{color:var(--gold);text-shadow:0 0 5px var(--gold);}
-/* Search Section */
 #search-section{display:none;animation:fadeIn 0.3s;}
 #info-section{display:none;animation:fadeIn 0.3s;background:rgba(10,10,10,0.95);border:1px solid var(--gold);border-radius:10px;padding:15px;color:#ddd;font-size:12px;line-height:1.6;backdrop-filter:blur(5px);}
 #info-section h3{color:var(--gold);margin-bottom:10px;text-align:center;}
@@ -45,7 +44,6 @@ header p{font-size:10px;color:var(--muted);letter-spacing:4px;margin-top:5px;}
 .result-box.show{display:block;}
 .copy-btn{position:absolute;top:10px;right:10px;background:#222;border:1px solid #555;color:#fff;padding:5px 10px;border-radius:5px;font-size:10px;cursor:pointer;}
 .copy-btn:active{background:var(--red);}
-/* Custom Data Styling */
 .source-block{margin-bottom:15px; border-left:3px solid var(--gold); padding-left:10px;}
 .source-title{color:var(--gold); font-size:14px; font-weight:bold; margin-bottom:8px; display:flex; align-items:center; gap:5px;}
 .record-card{background:rgba(255,255,255,0.05); border:1px solid #333; border-radius:8px; padding:10px; margin-bottom:10px;}
@@ -260,7 +258,6 @@ function renderCleanData(res) {
     let html = '';
     let rawData = res.data || res;
     
-    // Check for explicit 0 results (Leakosint)
     if (rawData['Num Of Results'] === 0 || rawData['Num Of Results'] === "0") {
          return "<div style='color:#ffcc00; text-align:center; padding:20px;'><i class='fa-solid fa-triangle-exclamation'></i> No records found in databases.</div>";
     }
