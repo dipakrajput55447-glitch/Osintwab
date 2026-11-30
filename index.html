@@ -8,7 +8,9 @@
 <style>
 :root{--red:#ff0033;--gold:#ffcc00;--bg:#050505;--panel:#0a0a0a;--line:#ff003344;--muted:#888}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
-body{min-height:100vh;background:var(--bg);color:#fff;font-family:'Share Tech Mono',monospace;overflow-x:hidden;background-image:radial-gradient(circle at top, #1a0000 0%, #050505 60%);}
+body{min-height:100vh;background:url('bg.png') no-repeat center center fixed;background-size:cover;color:#fff;font-family:'Share Tech Mono',monospace;overflow-x:hidden;position:relative;}
+/* Dark overlay for readability */
+body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:-1;}
 .wrap{width:min(100%,520px);margin:auto;padding:15px;position:relative;padding-bottom:80px;}
 header{text-align:center;margin-bottom:20px;position:relative;}
 header h1{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:2px;text-shadow:0 0 10px var(--red);}
@@ -24,7 +26,7 @@ header p{font-size:10px;color:var(--muted);letter-spacing:4px;margin-top:5px;}
 .status-bar{background:#1a0000;border:1px solid var(--red);color:var(--red);text-align:center;padding:8px;border-radius:8px;font-size:12px;margin-bottom:15px;display:flex;justify-content:center;align-items:center;gap:8px;box-shadow:inset 0 0 10px #ff003333;}
 .status-bar.ok{background:#001a00;border-color:#00ff59;color:#00ff59;box-shadow:inset 0 0 10px #00ff5933;}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px;}
-.btn{background:#0a0a0a;border:1px solid var(--red);border-radius:8px;padding:12px 5px;text-align:center;color:#fff;cursor:pointer;transition:0.2s;box-shadow:0 0 8px #ff003322;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;}
+.btn{background:rgba(10,10,10,0.8);border:1px solid var(--red);border-radius:8px;padding:12px 5px;text-align:center;color:#fff;cursor:pointer;transition:0.2s;box-shadow:0 0 8px #ff003322;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;backdrop-filter:blur(5px);}
 .btn:active{transform:scale(0.95);background:#1a0000;}
 .btn i{color:var(--red);font-size:18px;text-shadow:0 0 5px var(--red);}
 .btn span{font-size:10px;font-weight:bold;}
@@ -33,13 +35,13 @@ header p{font-size:10px;color:var(--muted);letter-spacing:4px;margin-top:5px;}
 .premium-btn i{color:var(--gold);text-shadow:0 0 5px var(--gold);}
 /* Search Section */
 #search-section{display:none;animation:fadeIn 0.3s;}
-#info-section{display:none;animation:fadeIn 0.3s;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:15px;color:#ddd;font-size:12px;line-height:1.6;}
+#info-section{display:none;animation:fadeIn 0.3s;background:rgba(10,10,10,0.9);border:1px solid var(--gold);border-radius:10px;padding:15px;color:#ddd;font-size:12px;line-height:1.6;backdrop-filter:blur(5px);}
 #info-section h3{color:var(--gold);margin-bottom:10px;text-align:center;}
 .back-btn{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;margin-bottom:15px;display:flex;align-items:center;gap:5px;}
 .input-group{display:flex;gap:10px;margin-bottom:15px;}
-.input-group input{flex:1;background:#000;border:1px solid var(--red);color:#fff;padding:12px;border-radius:8px;font-family:'Share Tech Mono';outline:none;box-shadow:inset 0 0 10px #ff003322;}
+.input-group input{flex:1;background:rgba(0,0,0,0.8);border:1px solid var(--red);color:#fff;padding:12px;border-radius:8px;font-family:'Share Tech Mono';outline:none;box-shadow:inset 0 0 10px #ff003322;}
 .input-group button{background:var(--red);border:none;color:#fff;padding:0 20px;border-radius:8px;font-weight:bold;cursor:pointer;box-shadow:0 0 10px var(--red);}
-.result-box{background:#000;border:1px solid #333;border-radius:10px;padding:15px;min-height:150px;position:relative;display:none;}
+.result-box{background:rgba(0,0,0,0.9);border:1px solid #333;border-radius:10px;padding:15px;min-height:150px;position:relative;display:none;}
 .result-box.show{display:block;}
 .copy-btn{position:absolute;top:10px;right:10px;background:#222;border:1px solid #555;color:#fff;padding:5px 10px;border-radius:5px;font-size:10px;cursor:pointer;}
 .copy-btn:active{background:var(--red);}
@@ -50,6 +52,11 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#00ff59;margi
 </style>
 </head>
 <body>
+<!-- Background Audio (Plays on first click) -->
+<audio id="bg-audio" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
 <div class="wrap">
     <header>
         <h1>RAJPUT <span>OSINT</span></h1>
@@ -140,18 +147,24 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#00ff59;margi
 </div>
 
 <script>
+// Audio Play on First Interaction (Browsers block auto-play)
+document.addEventListener('click', function() {
+    var audio = document.getElementById('bg-audio');
+    if (audio && audio.paused) {
+        audio.play().catch(e => console.log("Audio block:", e));
+    }
+}, { once: true });
+
 const API_BASE = 'https://twilight-waterfall-1fc6.lsttbchenal.workers.dev';
 let token = localStorage.getItem('rj_token');
 let deviceId = localStorage.getItem('rj_device');
 let currentSearchType = '';
 
-// Function to update credits UI
 function updateCredits(reg, prem) {
     document.getElementById('cred-reg').innerText = reg !== undefined ? reg : "0";
     document.getElementById('cred-prem').innerText = prem !== undefined ? prem : "0";
 }
 
-// Check Login Status
 function checkLogin() {
     token = localStorage.getItem('rj_token');
     deviceId = localStorage.getItem('rj_device');
@@ -180,7 +193,6 @@ function loadCredits() {
     });
 }
 
-// UI Navigation
 function openSearch(type, title) {
     if(!token) { alert("Please login via App first!"); return; }
     currentSearchType = type;
@@ -203,10 +215,9 @@ function goBack() {
     document.getElementById('home-section').style.display = 'block';
     document.getElementById('search-section').style.display = 'none';
     document.getElementById('info-section').style.display = 'none';
-    loadCredits(); // Refresh credits
+    loadCredits();
 }
 
-// Search Logic
 async function executeSearch() {
     let query = document.getElementById('search-query').value.trim();
     if(!query) return;
@@ -231,10 +242,8 @@ async function executeSearch() {
         });
         
         const res = await response.json();
-        
         if (!res.ok) throw new Error(res.error || 'Search failed');
 
-        // Update credits instantly (1 credit deducted)
         if (currentSearchType === 'premium') {
             let curPrem = parseInt(document.getElementById('cred-prem').innerText);
             updateCredits(undefined, curPrem - 1);
@@ -252,11 +261,10 @@ async function executeSearch() {
     } finally {
         btn.innerHTML = '<i class="fa-solid fa-search"></i>';
         btn.disabled = false;
-        loadCredits(); // Refresh exact from server
+        loadCredits();
     }
 }
 
-// Copy Result
 function copyResult() {
     let text = document.getElementById('result-data').innerText;
     navigator.clipboard.writeText(text).then(() => {
@@ -267,11 +275,9 @@ function copyResult() {
     });
 }
 
-// Listen for changes from Android App
 window.addEventListener('storage', checkLogin);
 document.addEventListener('DOMContentLoaded', checkLogin);
 
-// Fallback: Android App will call this function directly
 window.injectLogin = function(t, d) {
     localStorage.setItem('rj_token', t);
     localStorage.setItem('rj_device', d);
