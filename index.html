@@ -207,9 +207,7 @@ async function executeSearch() {
     let query = document.getElementById('search-query').value.trim();
     if(!query) return;
 
-    if (currentSearchType === 'phone' && /^\d{10}$/.test(query)) {
-        query = '+91' + query;
-    }
+    // Auto +91 REMOVED. What user types is what gets sent.
 
     const btn = document.getElementById('search-btn');
     const box = document.getElementById('result-box');
@@ -257,14 +255,9 @@ async function executeSearch() {
 function renderCleanData(res) {
     let html = '';
     let rawData = res.data || res;
-    
-    if (rawData['Num Of Results'] === 0 || rawData['Num Of Results'] === "0") {
-         return "<div style='color:#ffcc00; text-align:center; padding:20px;'><i class='fa-solid fa-triangle-exclamation'></i> No records found in databases.</div>";
-    }
+    const ignoreKeys = ['status', 'developer', 'response_time_ms', 'usage_tracked', 'query', 'description', 'price', 'remaining balance', 'request', 'search time', 'num of database', 'num of results', 'from cache', 'cached at'];
 
-    let dataToParse = rawData.List ? rawData.List : rawData;
-    const ignoreKeys = ['status', 'developer', 'response_time_ms', 'usage_tracked', 'query', 'description', 'title', 'price', 'remaining balance', 'request', 'search time', 'num of database', 'num of results', 'from cache', 'cached at'];
-
+    // Helper to render a single record object
     function processRecord(record) {
         let rHtml = '<div class="record-card">';
         for (const key in record) {
@@ -281,46 +274,51 @@ function renderCleanData(res) {
         return rHtml;
     }
 
-    if (dataToParse && typeof dataToParse === 'object') {
-        let hasSource = false;
-        
-        for (const key in dataToParse) {
-            let source = dataToParse[key];
-            
+    let hasData = false;
+
+    // Check standard API format (data -> source1, source2...)
+    if (rawData && typeof rawData === 'object') {
+        for (const key in rawData) {
+            let source = rawData[key];
+            // If it's a source object with a records array
             if (source && typeof source === 'object' && source.records && Array.isArray(source.records)) {
-                hasSource = true;
-                html += `<div class="source-block">
-                            <div class="source-title"><i class="fa-solid fa-database"></i> ${source.title || key}</div>`;
-                source.records.forEach(record => {
-                    html += processRecord(record);
-                });
-                html += `</div>`;
+                if (source.records.length > 0) {
+                    hasData = true;
+                    html += `<div class="source-block">
+                                <div class="source-title"><i class="fa-solid fa-database"></i> ${source.title || key}</div>`;
+                    source.records.forEach(record => {
+                        html += processRecord(record);
+                    });
+                    html += `</div>`;
+                }
             }
         }
 
-        if (!hasSource) {
-            if (rawData.records && Array.isArray(rawData.records)) {
-                html += `<div class="source-block"><div class="source-title"><i class="fa-solid fa-database"></i> Results</div>`;
-                rawData.records.forEach(r => html += processRecord(r));
-                html += `</div>`;
-            } else {
-                let hasDirectData = false;
-                let directHtml = '<div class="record-card">';
-                for (const key in rawData) {
-                    if (!ignoreKeys.includes(key.toLowerCase()) && typeof rawData[key] !== 'object') {
-                        hasDirectData = true;
-                        let label = key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').trim();
-                        directHtml += `<div class="data-row"><span class="data-label">${label}</span><span class="data-value">${rawData[key]}</span></div>`;
-                    }
-                }
-                directHtml += '</div>';
-                
-                if (hasDirectData) html += directHtml;
-                else html = "<div style='color:#ffcc00; text-align:center; padding: 20px;'><i class='fa-solid fa-triangle-exclamation'></i> No records found.</div>";
-            }
+        // Fallback: if root itself has records
+        if (!hasData && rawData.records && Array.isArray(rawData.records) && rawData.records.length > 0) {
+            hasData = true;
+            html += `<div class="source-block"><div class="source-title"><i class="fa-solid fa-database"></i> Results</div>`;
+            rawData.records.forEach(r => html += processRecord(r));
+            html += `</div>`;
         }
-    } else {
-        html = `<div class="record-card" style="color:#00ff59;">${rawData}</div>`;
+
+        // Fallback: Flat data
+        if (!hasData) {
+             let tempHtml = '<div class="record-card">';
+             for (const key in rawData) {
+                 if (!ignoreKeys.includes(key.toLowerCase()) && typeof rawData[key] !== 'object') {
+                     hasData = true;
+                     let label = key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').trim();
+                     tempHtml += `<div class="data-row"><span class="data-label">${label}</span><span class="data-value">${rawData[key]}</span></div>`;
+                 }
+             }
+             tempHtml += '</div>';
+             if (hasData) html = tempHtml;
+        }
+    }
+
+    if (!hasData) {
+        html = "<div style='color:#ffcc00; text-align:center; padding: 20px;'><i class='fa-solid fa-triangle-exclamation'></i> No records found.</div>";
     }
 
     return html;
