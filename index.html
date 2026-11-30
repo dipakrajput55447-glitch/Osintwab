@@ -9,8 +9,7 @@
 :root{--red:#ff0033;--gold:#ffcc00;--bg:#050505;--panel:#0a0a0a;--line:#ff003344;--muted:#888}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
 body{min-height:100vh;background:url('bg.png') no-repeat center center fixed;background-size:cover;color:#fff;font-family:'Share Tech Mono',monospace;overflow-x:hidden;position:relative;}
-/* Dark overlay for readability */
-body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:-1;}
+body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:-1;}
 .wrap{width:min(100%,520px);margin:auto;padding:15px;position:relative;padding-bottom:80px;}
 header{text-align:center;margin-bottom:20px;position:relative;}
 header h1{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:2px;text-shadow:0 0 10px var(--red);}
@@ -26,7 +25,7 @@ header p{font-size:10px;color:var(--muted);letter-spacing:4px;margin-top:5px;}
 .status-bar{background:#1a0000;border:1px solid var(--red);color:var(--red);text-align:center;padding:8px;border-radius:8px;font-size:12px;margin-bottom:15px;display:flex;justify-content:center;align-items:center;gap:8px;box-shadow:inset 0 0 10px #ff003333;}
 .status-bar.ok{background:#001a00;border-color:#00ff59;color:#00ff59;box-shadow:inset 0 0 10px #00ff5933;}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px;}
-.btn{background:rgba(10,10,10,0.8);border:1px solid var(--red);border-radius:8px;padding:12px 5px;text-align:center;color:#fff;cursor:pointer;transition:0.2s;box-shadow:0 0 8px #ff003322;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;backdrop-filter:blur(5px);}
+.btn{background:rgba(10,10,10,0.85);border:1px solid var(--red);border-radius:8px;padding:12px 5px;text-align:center;color:#fff;cursor:pointer;transition:0.2s;box-shadow:0 0 8px #ff003322;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;backdrop-filter:blur(5px);}
 .btn:active{transform:scale(0.95);background:#1a0000;}
 .btn i{color:var(--red);font-size:18px;text-shadow:0 0 5px var(--red);}
 .btn span{font-size:10px;font-weight:bold;}
@@ -35,24 +34,32 @@ header p{font-size:10px;color:var(--muted);letter-spacing:4px;margin-top:5px;}
 .premium-btn i{color:var(--gold);text-shadow:0 0 5px var(--gold);}
 /* Search Section */
 #search-section{display:none;animation:fadeIn 0.3s;}
-#info-section{display:none;animation:fadeIn 0.3s;background:rgba(10,10,10,0.9);border:1px solid var(--gold);border-radius:10px;padding:15px;color:#ddd;font-size:12px;line-height:1.6;backdrop-filter:blur(5px);}
+#info-section{display:none;animation:fadeIn 0.3s;background:rgba(10,10,10,0.95);border:1px solid var(--gold);border-radius:10px;padding:15px;color:#ddd;font-size:12px;line-height:1.6;backdrop-filter:blur(5px);}
 #info-section h3{color:var(--gold);margin-bottom:10px;text-align:center;}
-.back-btn{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;margin-bottom:15px;display:flex;align-items:center;gap:5px;}
+.back-btn{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;margin-bottom:15px;display:flex;align-items:center;gap:5px;padding:8px;background:rgba(255,255,255,0.05);border-radius:5px;}
+.back-btn:active{background:rgba(255,255,255,0.1);}
 .input-group{display:flex;gap:10px;margin-bottom:15px;}
 .input-group input{flex:1;background:rgba(0,0,0,0.8);border:1px solid var(--red);color:#fff;padding:12px;border-radius:8px;font-family:'Share Tech Mono';outline:none;box-shadow:inset 0 0 10px #ff003322;}
 .input-group button{background:var(--red);border:none;color:#fff;padding:0 20px;border-radius:8px;font-weight:bold;cursor:pointer;box-shadow:0 0 10px var(--red);}
-.result-box{background:rgba(0,0,0,0.9);border:1px solid #333;border-radius:10px;padding:15px;min-height:150px;position:relative;display:none;}
+.result-box{background:rgba(0,0,0,0.95);border:1px solid #333;border-radius:10px;padding:15px;min-height:150px;position:relative;display:none;backdrop-filter:blur(5px);}
 .result-box.show{display:block;}
 .copy-btn{position:absolute;top:10px;right:10px;background:#222;border:1px solid #555;color:#fff;padding:5px 10px;border-radius:5px;font-size:10px;cursor:pointer;}
 .copy-btn:active{background:var(--red);}
-pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#00ff59;margin-top:25px;max-height:400px;overflow-y:auto;}
+/* Custom Data Styling */
+.source-block{margin-bottom:15px; border-left:3px solid var(--gold); padding-left:10px;}
+.source-title{color:var(--gold); font-size:14px; font-weight:bold; margin-bottom:8px; display:flex; align-items:center; gap:5px;}
+.record-card{background:rgba(255,255,255,0.05); border:1px solid #333; border-radius:8px; padding:10px; margin-bottom:10px;}
+.data-row{display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed #222; font-size:12px;}
+.data-row:last-child{border-bottom:none;}
+.data-label{color:var(--muted); font-weight:bold; text-transform:capitalize;}
+.data-value{color:#00ff59; font-family:monospace; text-align:right; word-break:break-all; max-width:60%;}
 .contact-btn{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:calc(100% - 30px);max-width:490px;background:linear-gradient(90deg, #111, #222, #111);border:1px solid var(--red);border-radius:10px;padding:12px;text-align:center;color:#fff;text-decoration:none;font-family:'Orbitron';font-size:12px;letter-spacing:1px;box-shadow:0 0 15px #ff003344;display:flex;justify-content:center;align-items:center;gap:10px;z-index:99;}
 .contact-btn i{color:var(--red);}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 </style>
 </head>
 <body>
-<!-- Background Audio (Plays on first click) -->
+<!-- Background Audio -->
 <audio id="bg-audio" loop>
     <source src="song.mp3" type="audio/mpeg">
 </audio>
@@ -98,31 +105,17 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#00ff59;margi
 
     <!-- PREMIUM INFO PAGE -->
     <div id="info-section">
-        <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
         <h3>⭐ PREMIUM SEARCH OPTIONS ⭐</h3>
         <div style="max-height: 300px; overflow-y: auto;">
-            <b>📧 Search by mail</b><br>
-            ├ example@gmail.com<br>
-            └ @gmail.com<br><br>
-            <b>👤 Search by name or Nick</b><br>
-            ├ Petrov<br>
-            └ ShadowPlayer228<br><br>
-            <b>📱 Search by phone number</b><br>
-            ├ +79002206090<br>
-            └ 89002206090<br><br>
-            <b>🔑 Password search</b><br>
-            └ 123qwe<br><br>
-            <b>🚗 Search by car</b><br>
-            ├ O999МУ777<br>
-            └ XTA21150053965897<br><br>
-            <b>✈ Search for telegram account</b><br>
-            ├ Petrov Ivan<br>
-            └ 314159265<br><br>
-            <b>📘 Facebook, VK, Instagram</b><br>
-            ├ Petrov Ivan<br>
-            └ 314159265<br><br>
-            <b>📍 Search by IP</b><br>
-            └ 127.0.0.1<br>
+            <b>📧 Search by mail</b><br>├ example@gmail.com<br>└ @gmail.com<br><br>
+            <b>👤 Search by name or Nick</b><br>├ Petrov<br>└ ShadowPlayer228<br><br>
+            <b>📱 Search by phone number</b><br>├ +79002206090<br>└ 89002206090<br><br>
+            <b>🔑 Password search</b><br>└ 123qwe<br><br>
+            <b>🚗 Search by car</b><br>├ O999МУ777<br>└ XTA21150053965897<br><br>
+            <b>✈ Search for telegram account</b><br>├ Petrov Ivan<br>└ 314159265<br><br>
+            <b>📘 Facebook, VK, Instagram</b><br>├ Petrov Ivan<br>└ 314159265<br><br>
+            <b>📍 Search by IP</b><br>└ 127.0.0.1<br>
         </div>
         <div class="grid" style="margin-top:15px;">
             <div class="btn premium-btn" onclick="openSearch('premium', 'PREMIUM SEARCH')"><i class="fa-solid fa-magnifying-glass"></i> PROCEED TO SEARCH</div>
@@ -139,15 +132,17 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#00ff59;margi
         </div>
         <div class="result-box" id="result-box">
             <button class="copy-btn" onclick="copyResult()"><i class="fa-solid fa-copy"></i> Copy</button>
-            <pre id="result-data"></pre>
+            <div id="result-data"></div>
         </div>
+        <!-- Bottom Back Button for easy navigation -->
+        <button class="back-btn" onclick="goBack()" style="width: 100%; justify-content: center; margin-top: 15px; border: 1px solid #333;"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
     </div>
 
     <a href="https://t.me/AnonymouschatbotR" class="contact-btn"><i class="fa-solid fa-headset"></i> CONTACT OWNER</a>
 </div>
 
 <script>
-// Audio Play on First Interaction (Browsers block auto-play)
+// Audio Play on First Interaction
 document.addEventListener('click', function() {
     var audio = document.getElementById('bg-audio');
     if (audio && audio.paused) {
@@ -222,14 +217,19 @@ async function executeSearch() {
     let query = document.getElementById('search-query').value.trim();
     if(!query) return;
 
+    // Auto +91 for 10 digit phone numbers
+    if (currentSearchType === 'phone' && /^\d{10}$/.test(query)) {
+        query = '+91' + query;
+    }
+
     const btn = document.getElementById('search-btn');
     const box = document.getElementById('result-box');
-    const data = document.getElementById('result-data');
+    const dataDiv = document.getElementById('result-data');
     
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
     btn.disabled = true;
     box.classList.remove('show');
-    data.innerText = "Processing...";
+    dataDiv.innerHTML = "<span style='color:yellow;'>Processing...</span>";
 
     try {
         let endpoint = (currentSearchType === 'premium') ? '/api/search/premium' : '/api/search/normal';
@@ -244,6 +244,7 @@ async function executeSearch() {
         const res = await response.json();
         if (!res.ok) throw new Error(res.error || 'Search failed');
 
+        // Deduct credit visually
         if (currentSearchType === 'premium') {
             let curPrem = parseInt(document.getElementById('cred-prem').innerText);
             updateCredits(undefined, curPrem - 1);
@@ -252,17 +253,81 @@ async function executeSearch() {
             updateCredits(curReg - 1, undefined);
         }
 
-        data.innerText = JSON.stringify(res.data, null, 2);
+        // Render clean data
+        dataDiv.innerHTML = renderCleanData(res);
         box.classList.add('show');
 
     } catch (err) {
-        data.innerText = "ERROR: " + err.message;
+        dataDiv.innerHTML = "<span style='color:red;'>ERROR: " + err.message + "</span>";
         box.classList.add('show');
     } finally {
         btn.innerHTML = '<i class="fa-solid fa-search"></i>';
         btn.disabled = false;
         loadCredits();
     }
+}
+
+// Advanced Clean Data Renderer (Hides junk, shows only important data)
+function renderCleanData(res) {
+    let html = '';
+    let rawData = res.data || res;
+    
+    // Junk keys to ignore
+    const ignoreKeys = ['status', 'developer', 'response_time_ms', 'usage_tracked', 'query', 'description', 'title'];
+
+    // Function to process a record object
+    function processRecord(record) {
+        let rHtml = '<div class="record-card">';
+        for (const key in record) {
+            let val = record[key];
+            if (val && val !== 'null' && val !== '' && !ignoreKeys.includes(key.toLowerCase())) {
+                // Convert camelCase to Title Case
+                let label = key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').trim();
+                rHtml += `<div class="data-row">
+                            <span class="data-label">${label}</span>
+                            <span class="data-value">${val}</span>
+                          </div>`;
+            }
+        }
+        rHtml += '</div>';
+        return rHtml;
+    }
+
+    // Check if it's the OSINT response with sources
+    if (rawData && typeof rawData === 'object') {
+        let hasSource = false;
+        
+        // Loop through sources (e.g., source1, source2)
+        for (const key in rawData) {
+            let source = rawData[key];
+            if (source && typeof source === 'object' && source.records && Array.isArray(source.records)) {
+                hasSource = true;
+                html += `<div class="source-block">
+                            <div class="source-title"><i class="fa-solid fa-database"></i> ${source.title || key}</div>`;
+                source.records.forEach(record => {
+                    html += processRecord(record);
+                });
+                html += `</div>`;
+            }
+        }
+
+        // If not a source-based OSINT response, use generic renderer
+        if (!hasSource) {
+            html += '<div class="record-card">';
+            for (const key in rawData) {
+                if (!ignoreKeys.includes(key.toLowerCase()) && typeof rawData[key] !== 'object') {
+                    let label = key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').trim();
+                    html += `<div class="data-row"><span class="data-label">${label}</span><span class="data-value">${rawData[key]}</span></div>`;
+                }
+            }
+            html += '</div>';
+        }
+    } else {
+        html = `<div class="record-card" style="color:#00ff59;">${rawData}</div>`;
+    }
+
+    if (html === '') html = "<div style='color:red; text-align:center;'>No useful data found.</div>";
+    return html;
 }
 
 function copyResult() {
@@ -277,12 +342,7 @@ function copyResult() {
 
 window.addEventListener('storage', checkLogin);
 document.addEventListener('DOMContentLoaded', checkLogin);
-
-window.injectLogin = function(t, d) {
-    localStorage.setItem('rj_token', t);
-    localStorage.setItem('rj_device', d);
-    checkLogin();
-};
+window.injectLogin = function(t, d) { localStorage.setItem('rj_token', t); localStorage.setItem('rj_device', d); checkLogin(); };
 </script>
 </body>
 </html>
